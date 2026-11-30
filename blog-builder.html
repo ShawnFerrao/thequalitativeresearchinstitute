@@ -489,6 +489,12 @@
         <button class="palette-btn" onclick="addSection('image-text')">
           <span class="palette-btn-icon">⬓</span>Image + Text
         </button>
+        <button class="palette-btn" onclick="addSection('button')">
+          <span class="palette-btn-icon">▭</span>Button
+        </button>
+        <button class="palette-btn" onclick="addSection('faq')">
+          <span class="palette-btn-icon">?</span>FAQ
+        </button>
       </div>
     </div>
 
@@ -626,6 +632,8 @@
       case 'image':       sec.image = ''; sec.caption = ''; break;
       case 'photo-grid-2': sec.images = ['', '']; break;
       case 'image-text':   sec.image = ''; sec.imagePos = 'left'; sec.heading = ''; sec.body = ''; break;
+      case 'button':       sec.buttonText = ''; sec.buttonUrl = ''; sec.newTab = true; break;
+      case 'faq':          sec.heading = 'FAQs'; sec.items = [{ q: '', a: '' }]; break;
     }
     sections.push(sec);
     renderSections();
@@ -694,6 +702,11 @@
         return n + ' / 2 images';
       case 'image-text':
         return sec.heading || sec.body || (sec.image ? 'Image set' : '(empty)');
+      case 'button':
+        return sec.buttonText || '(empty button)';
+      case 'faq':
+        var n2 = (sec.items || []).filter(function(it){ return it.q; }).length;
+        return n2 + ' question' + (n2 === 1 ? '' : 's');
     }
     return '';
   }
@@ -720,8 +733,76 @@
              + field('Image', imageUploadField(sec.id, 'image', sec.image, false))
              + field('Heading (optional)', input(sec.id, 'heading', sec.heading, 'Section heading'))
              + field('Text *', richTextEditor(sec.id, 'body', sec.body, 'Write your content here…'));
+      case 'button':
+        return field('Button text *', input(sec.id, 'buttonText', sec.buttonText, 'e.g. Book Now'))
+             + field('Link URL *', input(sec.id, 'buttonUrl', sec.buttonUrl, 'https://…'))
+             + field('', checkboxField(sec.id, 'newTab', sec.newTab, 'Open link in a new tab'));
+      case 'faq':
+        return field('Section heading', input(sec.id, 'heading', sec.heading, 'e.g. FAQs'))
+             + faqItemsField(sec);
     }
     return '';
+  }
+
+  function checkboxField(secId, key, checked, label) {
+    return '<label style="display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;font-weight:300;cursor:pointer;">'
+      + '<input type="checkbox" data-sec="' + secId + '" data-key="' + key + '" ' + (checked ? 'checked' : '') + ' onchange="updateCheckboxField(this)" style="width:auto;">'
+      + label + '</label>';
+  }
+  window.updateCheckboxField = function(el) {
+    var sec = sections.find(function(s){ return s.id === el.dataset.sec; });
+    if (!sec) return;
+    sec[el.dataset.key] = el.checked;
+  };
+
+  function faqItemsField(sec) {
+    var html = '<div class="field"><label>Questions &amp; answers</label><div id="faq-items-' + sec.id + '">';
+    (sec.items || []).forEach(function(item, idx) {
+      html += '<div style="border:1px solid var(--border);border-radius:4px;padding:0.75rem;margin-bottom:0.6rem;">'
+        + '<div style="display:flex;gap:0.5rem;align-items:flex-start;">'
+        + '<div style="flex:1;">'
+        + '<input type="text" placeholder="Question" value="' + escAttr(item.q || '') + '" oninput="updateFaqItem(\'' + sec.id + '\',' + idx + ',\'q\',this.value)" style="margin-bottom:0.4rem;">'
+        + '<textarea placeholder="Answer" rows="2" oninput="updateFaqItem(\'' + sec.id + '\',' + idx + ',\'a\',this.value)">' + escHtml(item.a || '') + '</textarea>'
+        + '</div>'
+        + '<button type="button" class="btn btn-danger btn-sm" onclick="removeFaqItem(\'' + sec.id + '\',' + idx + ')" title="Remove">✕</button>'
+        + '</div></div>';
+    });
+    html += '</div><button type="button" class="btn btn-ghost btn-sm" onclick="addFaqItem(\'' + sec.id + '\')">+ Add question</button></div>';
+    return html;
+  }
+  window.updateFaqItem = function(secId, idx, key, value) {
+    var sec = sections.find(function(s){ return s.id === secId; });
+    if (!sec || !sec.items[idx]) return;
+    sec.items[idx][key] = value;
+    var card = document.getElementById(secId);
+    if (card) {
+      var sumEl = card.querySelector('.section-summary');
+      if (sumEl) sumEl.textContent = getSummary(sec);
+    }
+  };
+  window.addFaqItem = function(secId) {
+    var sec = sections.find(function(s){ return s.id === secId; });
+    if (!sec) return;
+    sec.items.push({ q: '', a: '' });
+    refreshCardFields(secId);
+  };
+  window.removeFaqItem = function(secId, idx) {
+    var sec = sections.find(function(s){ return s.id === secId; });
+    if (!sec) return;
+    sec.items.splice(idx, 1);
+    if (!sec.items.length) sec.items.push({ q: '', a: '' });
+    refreshCardFields(secId);
+  };
+  function refreshCardFields(secId) {
+    var sec = sections.find(function(s){ return s.id === secId; });
+    if (!sec) return;
+    var body = document.getElementById('body-' + secId);
+    if (body) body.innerHTML = buildFieldsHTML(sec);
+    var card = document.getElementById(secId);
+    if (card) {
+      var sumEl = card.querySelector('.section-summary');
+      if (sumEl) sumEl.textContent = getSummary(sec);
+    }
   }
 
   function field(label, content) {
@@ -1216,6 +1297,22 @@
           html += '<div class="preview-section"><div class="preview-image-text">'
             + (itReverse ? itTextCol + itImgCol : itImgCol + itTextCol)
             + '</div></div>';
+          break;
+        case 'button':
+          if (sec.buttonText && sec.buttonUrl) {
+            html += '<div class="preview-section" style="text-align:center;">'
+              + '<a href="' + escAttr(sec.buttonUrl) + '" style="display:inline-block;background:#0D297B;color:#fff;padding:0.85rem 2rem;border-radius:4px;text-decoration:none;font-weight:500;">' + escHtml(sec.buttonText) + '</a>'
+              + '</div>';
+          }
+          break;
+        case 'faq':
+          html += '<div class="preview-section">';
+          if (sec.heading) html += '<h2>' + escHtml(sec.heading) + '</h2>';
+          (sec.items || []).forEach(function(item) {
+            if (!item.q) return;
+            html += '<p><strong>' + escHtml(item.q) + '</strong><br>' + escHtml(item.a || '') + '</p>';
+          });
+          html += '</div>';
           break;
       }
     });

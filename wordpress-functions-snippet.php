@@ -207,6 +207,27 @@ function tqri_build_blog_html( $sections ) {
 				$html .= '<div class="tqri-image-text" style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:center;margin:2rem 0;">'
 					. ( $reverse ? $text_col . $img_col : $img_col . $text_col ) . '</div>';
 				break;
+			case 'button':
+				if ( ! empty( $s['buttonText'] ) && ! empty( $s['buttonUrl'] ) ) {
+					$target = empty( $s['newTab'] ) ? '' : ' target="_blank" rel="noopener"';
+					$html  .= '<div style="text-align:center;margin:2rem 0;">'
+						. '<a href="' . esc_url( $s['buttonUrl'] ) . '"' . $target
+						. ' style="display:inline-block;background:#0D297B;color:#fff;padding:0.85rem 2rem;border-radius:4px;text-decoration:none;font-weight:500;">'
+						. esc_html( $s['buttonText'] ) . '</a></div>';
+				}
+				break;
+			case 'faq':
+				if ( ! empty( $s['heading'] ) ) {
+					$html .= '<h2>' . esc_html( $s['heading'] ) . '</h2>';
+				}
+				foreach ( ( $s['items'] ?? array() ) as $item ) {
+					if ( empty( $item['q'] ) ) {
+						continue;
+					}
+					$html .= '<p><strong>' . esc_html( $item['q'] ) . '</strong><br>'
+						. esc_html( $item['a'] ?? '' ) . '</p>';
+				}
+				break;
 		}
 	}
 	$html .= '</div>';
