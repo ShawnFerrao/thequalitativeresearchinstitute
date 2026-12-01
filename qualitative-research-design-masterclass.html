@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qualitative Research Design Masterclass | The Qualitative Research Institute</title>
+<meta name="description" content="A two-day masterclass with Dr Claire Moran covering the full arc of qualitative research design — from research questions to analysis and dissemination.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+
+  :root {
+    --navy: #1a2744;
+    --blue: #2d4a8a;
+    --mid-blue: #4a6fa5;
+    --light-blue: #d6e4f7;
+    --cream: #f8f5f0;
+    --warm-white: #fdfcfa;
+    --text: #2a2a2a;
+    --muted: #6b7280;
+    --accent: #DDA15E;
+    --eyebrow: #DDA15E;
+    --gold: #D3B574;
+    --border: #e2e8f0;
+  }
+
+  button { -webkit-appearance: none; appearance: none; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+  button:focus { outline: none; }
+  a { -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+    color: var(--text);
+    background: var(--warm-white);
+    line-height: 1.7;
+  }
+  p { font-family: 'Inter', sans-serif; }
+
+  .container { max-width: 1080px; margin: 0 auto; }
+
+  /* ── HERO ── */
+  .page-hero {
+    background: var(--navy); color: #fff;
+    padding: 4rem 2rem 3.5rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .page-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 60% 50%, rgba(45,74,138,0.4) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .page-hero-inner { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; }
+  .page-hero-badge {
+    display: inline-block;
+    font-size: 0.7rem; text-transform: uppercase;
+    letter-spacing: 0.1em; font-weight: 500;
+    color: var(--eyebrow); border: 1px solid rgba(221,161,94,0.4);
+    padding: 0.3rem 0.9rem; border-radius: 100px;
+    margin-bottom: 1.25rem;
+  }
+  .page-hero h1 {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: 600; line-height: 1.2; margin-bottom: 1.25rem;
+  }
+  .page-hero p {
+    font-size: 1rem; color: rgba(255,255,255,0.8);
+    max-width: 560px; margin: 0 auto 1.25rem; font-weight: 300;
+  }
+  .page-hero-meta {
+    font-size: 0.9rem; color: rgba(255,255,255,0.65);
+    margin-bottom: 2rem;
+  }
+  .btn-primary {
+    background: #0D297B !important; color: #fff !important;
+    padding: 0.85rem 2rem; border-radius: 4px;
+    text-decoration: none !important; font-weight: 500; font-size: 0.9rem;
+    display: inline-block; transition: background 0.2s;
+    font-family: 'Poppins', sans-serif;
+  }
+  .btn-primary:hover { background: var(--accent) !important; }
+
+  /* ── SHARED ── */
+  .section-label {
+    display: block; text-transform: uppercase; letter-spacing: 0.12em;
+    font-size: 0.7rem; font-weight: 500; color: var(--accent); margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600; color: var(--navy); line-height: 1.3; margin-bottom: 1.25rem;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .workshop-section { padding: 4.5rem 2rem; }
+  .workshop-section:nth-child(odd) { background: var(--warm-white); }
+  .workshop-section:nth-child(even) { background: var(--cream); }
+  .workshop-inner { max-width: 900px; margin: 0 auto; }
+  .workshop-inner h3 { font-size: 1.1rem; font-weight: 600; color: var(--navy); margin: 1.75rem 0 0.75rem; }
+  .workshop-inner h3:first-child { margin-top: 0; }
+  .workshop-inner > p { color: var(--muted); margin-bottom: 1rem; line-height: 1.85; }
+
+  .prog-list {
+    list-style: none; display: flex; flex-direction: column; gap: 0.7rem;
+    margin-bottom: 1rem;
+  }
+  .prog-list li {
+    font-size: 0.95rem; color: var(--muted);
+    display: flex; align-items: flex-start; gap: 0.7rem; line-height: 1.6;
+  }
+  .prog-list li::before {
+    content: '→'; color: var(--mid-blue);
+    flex-shrink: 0; font-weight: 500; margin-top: 0.1rem;
+  }
+
+  .prog-includes {
+    list-style: none; display: flex; flex-direction: column; gap: 0.6rem;
+    margin-bottom: 2rem;
+  }
+  .prog-includes li {
+    font-size: 0.95rem; color: var(--text);
+    display: flex; align-items: flex-start; gap: 0.7rem; line-height: 1.6;
+  }
+  .prog-includes li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+
+  .prog-price-row {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+    padding-top: 1.75rem; margin-top: 0.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .prog-price { font-size: 1.3rem; font-weight: 600; color: var(--navy); }
+  .prog-price span { font-size: 0.78rem; color: var(--muted); font-weight: 300; }
+
+  .callout {
+    background: var(--light-blue); border-radius: 6px;
+    padding: 1.1rem 1.4rem; margin: 1.5rem 0;
+    font-size: 0.9rem; color: var(--navy); line-height: 1.65;
+  }
+  .callout a { color: var(--blue); font-weight: 500; }
+
+  .testi-quote {
+    font-family: 'Inter', sans-serif; font-style: italic;
+    font-size: 1.02rem; color: var(--navy); line-height: 1.7;
+    margin: 0 0 1rem;
+  }
+  .testi-author { margin-bottom: 2.25rem; }
+  .testi-author strong { display: block; font-size: 0.9rem; color: var(--navy); font-weight: 600; }
+  .testi-author span { font-size: 0.82rem; color: var(--muted); }
+
+  /* ── DAY 1 / DAY 2 TABS ── */
+  .cover-tabs {
+    display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2rem;
+  }
+  .cover-tab-btn,
+  .cover-tab-btn:focus,
+  .cover-tab-btn:active {
+    background: none !important; border: none !important;
+    padding: 0.9rem 0.25rem; margin-right: 1.75rem; margin-bottom: -1px;
+    font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 500;
+    color: var(--muted); cursor: pointer;
+    border-bottom: 2px solid transparent !important;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .cover-tab-btn:hover { color: var(--navy) !important; }
+  .cover-tab-btn.active { color: var(--navy) !important; border-bottom-color: var(--navy) !important; }
+  .cover-tab-panel { display: none; }
+  .cover-tab-panel.active { display: block; }
+
+  /* ── FACILITATOR ── */
+  .facilitator-name { font-size: 1.05rem; font-weight: 600; color: var(--navy); margin-bottom: 0.25rem; }
+
+  /* ── FAQ ── */
+  .faq-accordion { margin-bottom: 0.75rem; }
+  .faq-accordion-trigger,
+  .faq-accordion-trigger:focus,
+  .faq-accordion-trigger:focus-visible,
+  .faq-accordion-trigger:active {
+    width: 100%;
+    background: #fff !important;
+    color: inherit;
+    border: 1.5px solid var(--border) !important;
+    border-radius: 12px;
+    padding: 1.1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    white-space: normal !important;
+  }
+  .faq-accordion-trigger:hover {
+    border-color: var(--mid-blue) !important;
+    background: var(--warm-white) !important;
+    box-shadow: 0 4px 14px rgba(26,39,68,0.06);
+  }
+  .faq-accordion.open .faq-accordion-trigger {
+    border-color: var(--navy) !important;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    background: var(--navy) !important;
+  }
+  .faq-accordion-question {
+    font-size: 0.95rem; font-weight: 500; color: var(--navy);
+    line-height: 1.5; transition: color 0.2s;
+    flex: 1; min-width: 0;
+  }
+  .faq-accordion.open .faq-accordion-question { color: #fff !important; }
+  .faq-accordion-icon {
+    flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%;
+    border: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.25s; background: var(--cream);
+  }
+  .faq-accordion.open .faq-accordion-icon {
+    background: var(--mid-blue) !important; border-color: var(--mid-blue) !important;
+    transform: rotate(45deg);
+  }
+  .faq-accordion-icon svg { width: 10px; height: 10px; stroke: var(--muted); stroke-width: 2.5; fill: none; transition: stroke 0.2s; }
+  .faq-accordion.open .faq-accordion-icon svg { stroke: #fff !important; }
+  .faq-accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+  .faq-accordion.open .faq-accordion-body { max-height: 700px; }
+  .faq-accordion-content {
+    background: #fff; border: 1.5px solid var(--navy); border-top: none;
+    border-bottom-left-radius: 12px; border-bottom-right-radius: 12px;
+    padding: 1.1rem 1.5rem 1.3rem;
+  }
+  .faq-accordion-content p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin: 0 0 0.6rem; }
+  .faq-accordion-content p:last-child { margin-bottom: 0; }
+  .faq-accordion-content a { color: var(--navy); font-weight: 500; }
+
+  /* ── FINAL CTA ── */
+  .cta-strip { background: var(--navy); color: #fff; text-align: center; padding: 4.5rem 2rem; }
+  .cta-strip h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; color: #fff;
+    line-height: 1.3; margin-bottom: 0.75rem; max-width: 620px; margin-left: auto; margin-right: auto;
+  }
+  .cta-strip p { color: rgba(255,255,255,0.75); font-size: 1rem; margin-bottom: 1rem; max-width: 560px; margin-left: auto; margin-right: auto; }
+  .cta-meta { font-size: 0.85rem; color: var(--gold); font-weight: 500; margin-bottom: 1.75rem; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .page-hero { padding: 3rem 1.25rem 2.75rem; }
+    .workshop-section, .cta-strip { padding: 3rem 1.25rem; }
+    .btn-primary { width: 100%; text-align: center; }
+    .prog-price-row { flex-direction: column; align-items: stretch; }
+    .prog-price-row .btn-primary { margin-top: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <span class="page-hero-badge">Two Days · Live Online</span>
+    <h1>Qualitative Research Design Masterclass</h1>
+    <p>From research questions to analysis and dissemination — develop the knowledge and skills to design a coherent, theoretically informed qualitative research project.</p>
+    <p class="page-hero-meta">Two days | Live online | 12 hours of interactive training<br>$595 AUD per person (including GST)</p>
+    <a href="https://www.eventbrite.com/cc/qualitative-research-design-masterclass-4018553" target="_blank" class="btn-primary">View upcoming dates and book your place →</a>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="workshop-section">
+  <div class="workshop-inner">
+    <span class="section-label">Overview</span>
+    <h2 class="section-title">Develop a coherent and well-justified qualitative research design</h2>
+    <p>Designing a qualitative research project involves making a series of interconnected decisions. From developing your research questions and identifying your theoretical position to selecting appropriate methods and approaches to analysis, each decision shapes the direction and quality of your research.</p>
+    <p>For many researchers, understanding how these elements fit together can feel overwhelming. Concepts such as ontology, epistemology and methodology can seem abstract, particularly when you're trying to translate them into practical research decisions.</p>
+    <p>In this comprehensive two-day masterclass, Dr Claire Moran guides you through the full arc of qualitative research design, helping you understand how the different components of a research project connect and why methodological coherence matters.</p>
+    <p style="margin-bottom:0;">Through practical activities, real research examples and guided reflection on your own project, you'll develop a clearer understanding of the choices available to you and greater confidence in explaining and justifying your research design.</p>
+  </div>
+</section>
+
+<!-- WHO IS THIS FOR -->
+<section class="workshop-section">
+  <div class="workshop-inner">
+    <span class="section-label">Who it's for</span>
+    <h2 class="section-title">Who is this masterclass for?</h2>
+    <p>This masterclass is particularly suited to researchers who are planning, designing or refining a qualitative or mixed methods research project. It is designed for:</p>
+    <ul class="prog-list">
+      <li>PhD and postgraduate researchers developing research proposals, refining research questions or planning their methodology.</li>
+      <li>Early career researchers seeking a stronger foundation in qualitative research design.</li>
+      <li>Academic researchers wanting to strengthen the theoretical and methodological coherence of their research.</li>
+      <li>Research professionals and practitioners designing qualitative studies or incorporating qualitative methods into broader research projects.</li>
+      <li>Researchers from quantitative backgrounds who want to better understand the principles and practical considerations of qualitative research.</li>
+    </ul>
+    <p style="margin-bottom:0;">You don't need to have a fully developed research proposal to attend. In fact, the masterclass can be particularly valuable when you're still exploring your options and making decisions about your research direction.</p>
+    <div class="callout">
+      <strong style="display:block;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--mid-blue);font-weight:600;margin-bottom:0.4rem;">New to qualitative research?</strong>
+      If you're completely new to qualitative research and would prefer to develop a foundation in the core concepts first, our <a href="https://www.eventbrite.com.au/e/1991325605491" target="_blank">Essentials of Qualitative Research</a> course is a useful starting point. This six-hour, self-paced online course introduces qualitative research principles, paradigms, coding, theme development, subjectivity and reflexivity.
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU'LL LEARN -->
+<section class="workshop-section">
+  <div class="workshop-inner">
+    <span class="section-label">Outcomes</span>
+    <h2 class="section-title">What will you learn?</h2>
+    <p>By the end of the masterclass, you'll have developed a stronger understanding of:</p>
+    <ul class="prog-list">
+      <li>The qualitative research process, including how the different stages of a research project connect, from initial questions to communicating findings.</li>
+      <li>Research paradigms and theoretical foundations, including ontology, epistemology, axiology and their implications for research design.</li>
+      <li>Developing effective research questions that are clear, focused, intellectually worthwhile and feasible.</li>
+      <li>Methodological coherence, including how to align your research questions, theoretical position, data sources and analytical approach.</li>
+      <li>Qualitative data generation, including the strengths, limitations and practical considerations of different methods and data sources.</li>
+      <li>Approaches to qualitative analysis, including how to consider which analytical approach is appropriate for your research.</li>
+      <li>Researcher subjectivity and reflexivity, and their significance throughout the research process.</li>
+      <li>Communicating qualitative research, including presenting findings and maintaining theoretical and methodological consistency in your writing.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- WHAT DOES IT COVER -->
+<section class="workshop-section">
+  <div class="workshop-inner">
+    <span class="section-label">Content</span>
+    <h2 class="section-title">What does the masterclass cover?</h2>
+
+    <div class="cover-tabs">
+      <button type="button" class="cover-tab-btn active" id="coverTabBtnDay1" onclick="qrdShowDayTab('Day1', this)">Day 1</button>
+      <button type="button" class="cover-tab-btn" id="coverTabBtnDay2" onclick="qrdShowDayTab('Day2', this)">Day 2</button>
+    </div>
+
+    <div class="cover-tab-panel active" id="coverTabDay1">
+      <h3>Building the foundations of a coherent research design</h3>
+      <p>Day 1 focuses on understanding the theoretical foundations of qualitative research and translating these into practical decisions about your own project.</p>
+
+      <h3 style="margin-top:1.25rem;">Understanding qualitative research</h3>
+      <p>We'll begin by exploring the defining features of qualitative research, including its focus on meaning, human experience, social processes and context.</p>
+      <p style="margin-bottom:0;">You'll consider how qualitative research differs from quantitative approaches and why interpretation, subjectivity and the researcher's role are central to qualitative inquiry.</p>
+
+      <h3 style="margin-top:1.25rem;">Understanding research paradigms</h3>
+      <p>We'll explore the theoretical foundations that underpin research design, including:</p>
+      <ul class="prog-list">
+        <li>Ontology — assumptions about the nature of reality.</li>
+        <li>Epistemology — assumptions about knowledge and how it is generated.</li>
+        <li>Axiology — the role of values within research.</li>
+        <li>Methodology — the overall approach through which research is undertaken.</li>
+      </ul>
+      <p>You'll be introduced to different research paradigms and consider how their assumptions influence the kinds of questions researchers ask and the methods they choose.</p>
+      <p style="margin-bottom:0;">Rather than expecting you to memorise complex theoretical terminology, the focus is on helping you understand how these concepts relate to one another and how to apply them when making research decisions.</p>
+
+      <h3 style="margin-top:1.25rem;">Developing your research focus and questions</h3>
+      <p>A well-designed research project begins with a clear understanding of what you're trying to investigate.</p>
+      <p>We'll explore the relationship between your research interests, the intellectual puzzle underpinning your study and the research questions you develop. Through guided activities, you'll have opportunities to examine and refine research questions, considering whether they are:</p>
+      <ul class="prog-list">
+        <li>Clearly formulated and appropriately focused.</li>
+        <li>Intellectually worthwhile.</li>
+        <li>Feasible within the scope of the project.</li>
+        <li>Aligned with the theoretical perspective guiding the research.</li>
+      </ul>
+      <p style="margin-bottom:0;">You'll also have opportunities to discuss your thinking with other researchers and receive feedback.</p>
+
+      <h3 style="margin-top:1.25rem;">Connecting theory with research design</h3>
+      <p style="margin-bottom:0;">Throughout Day 1, we'll bring these elements together, considering how theoretical assumptions inform practical research decisions. The emphasis is on developing a coherent approach in which your research questions, paradigm and methodological choices work together.</p>
+    </div>
+
+    <div class="cover-tab-panel" id="coverTabDay2">
+      <h3>From research design to data generation, analysis and communication</h3>
+      <p style="margin-bottom:0;">Day 2 builds on the foundations established on Day 1, exploring the practical decisions involved in conducting qualitative research and communicating its findings.</p>
+
+      <h3 style="margin-top:1.25rem;">Selecting appropriate data sources and methods</h3>
+      <p>We'll examine the different ways qualitative data can be generated and consider how to select appropriate methods for your research questions. Topics include:</p>
+      <ul class="prog-list">
+        <li>Interviews and focus groups.</li>
+        <li>Observational approaches.</li>
+        <li>Documents, texts and organisational materials.</li>
+        <li>Visual data and artefacts.</li>
+        <li>Combining different data sources to generate richer insights.</li>
+      </ul>
+      <p style="margin-bottom:0;">We'll consider the strengths and limitations of different approaches, alongside practical, ethical and logistical considerations.</p>
+
+      <h3 style="margin-top:1.25rem;">Developing effective qualitative interviews</h3>
+      <p>We'll explore key considerations for semi-structured interviews, including developing interview guides, asking open-ended questions, building rapport and balancing structure with flexibility.</p>
+      <p>You'll consider how researcher–participant interactions shape the data generated and why reflexive engagement is important.</p>
+      <p style="margin-bottom:0;">Practical activities provide opportunities to develop and refine your approach to asking questions and generating meaningful qualitative data.</p>
+
+      <h3 style="margin-top:1.25rem;">Exploring approaches to qualitative analysis</h3>
+      <p>Once data has been generated, researchers need to decide how to approach its analysis.</p>
+      <p>We'll explore different qualitative analytical approaches, including thematic analysis, grounded theory, discourse analysis and Interpretative Phenomenological Analysis (IPA).</p>
+      <p style="margin-bottom:0;">The focus is on understanding their different purposes and underlying assumptions, helping you consider which approaches may be appropriate for your research questions and theoretical position.</p>
+
+      <h3 style="margin-top:1.25rem;">Communicating qualitative research</h3>
+      <p>The final part of the masterclass explores how to communicate qualitative research clearly and effectively. We'll consider:</p>
+      <ul class="prog-list">
+        <li>Writing and presenting qualitative findings.</li>
+        <li>Developing a clear analytical narrative.</li>
+        <li>Using extracts, tables and visual materials effectively.</li>
+        <li>Maintaining consistency between your research questions, theoretical position, analysis and written account.</li>
+        <li>The importance of reflexivity when documenting and communicating research decisions.</li>
+      </ul>
+      <p style="margin-bottom:0;">You'll also have opportunities to reflect on your learning and identify next steps for your own research project.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW YOU'LL LEARN -->
+<section class="workshop-section">
+  <div class="workshop-inner">
+    <span class="section-label">Approach</span>
+    <h2 class="section-title">How will you learn?</h2>
+    <p>This masterclass is designed to make complex methodological concepts understandable, relevant and practically useful.</p>
+    <p>Claire combines theoretical explanations with real research examples, interactive activities, group discussions and opportunities to reflect on your own project.</p>
+    <p>A distinctive feature of the training is its focus on connecting the theoretical foundations of qualitative research with the practical decisions researchers make. You'll be encouraged to consider what each concept means for your particular study, rather than simply learning definitions or following a prescribed formula.</p>
+    <p>The masterclass also provides opportunities to learn from researchers working across different disciplines, share experiences and explore different ways of approaching methodological challenges.</p>
+    <p style="margin-bottom:0;">You'll gain access to resources you can revisit as your research develops, alongside a clearer understanding of how to approach and justify your research design decisions.</p>
+  </div>
+</section>
+
+<!-- PAST PARTICIPANTS -->
+<section class="workshop-section">
+  <div class="workshop-inner">
+    <span class="section-label">Testimonials</span>
+    <h2 class="section-title">Hear from past participants</h2>
+    <p>Discover what researchers have to say about their experience of the Research Design Masterclass.</p>
+
+    <p class="testi-quote">"I completed my Confirmation of Candidature and it went really well. The training helped me get my research proposal to flow well and be consistent, and I could answer questions easily because I understood what I was doing—which certainly was not the case before I did the training."</p>
+    <div class="testi-author">
+      <strong>Anne Maree Taney</strong>
+      <span>PhD Candidate, The University of Queensland</span>
+    </div>
+
+    <p class="testi-quote">"One of the best courses I have been lucky enough to attend. Sharing knowledge in such an accessible manner is a gift."</p>
+    <div class="testi-author">
+      <strong>Louise French</strong>
+      <span>Lecturer, Charles Sturt University</span>
+    </div>
+
+    <p class="testi-quote">"I wish I'd attended earlier in my PhD candidature so I could have avoided learning the hard way."</p>
+    <div class="testi-author" style="margin-bottom:0;">
+      <strong>Meg Liang</strong>
+      <span>PhD Candidate, Macquarie University</span>
+    </div>
+
+    <p style="margin-top:1.5rem;margin-bottom:0;"><a href="https://thequalitativeresearchinstitute.com/testimonials/" target="_blank" style="color:var(--blue);font-weight:500;">Read more participant testimonials →</a></p>
+  </div>
+</section>
+
+<!-- WHAT'S INCLUDED + PRICE -->
+<section class="workshop-section">
+  <div class="workshop-inner">
+    <span class="section-label">Details</span>
+    <h2 class="section-title">What's included?</h2>
+    <ul class="prog-includes">
+      <li>12 hours of expertly facilitated training across two days.</li>
+      <li>Preparatory questions to help you reflect on your own research project before attending.</li>
+      <li>Training slides, a comprehensive research design guide and practical activity handouts.</li>
+      <li>Certificate of Completion.</li>
+      <li>Option to arrange additional one-on-one research support.</li>
+      <li>Full masterclass fee ($595 AUD) credited towards <a href="https://thequalitativeresearchinstitute.com/research-circle/#join" target="_blank" style="color:var(--blue);">Research Circle membership</a> if you join within two weeks of attending the masterclass.</li>
+    </ul>
+    <div class="prog-price-row">
+      <div class="prog-price">$595 AUD <span>per person (including GST)</span></div>
+      <a href="https://www.eventbrite.com/cc/qualitative-research-design-masterclass-4018553" target="_blank" class="btn-primary">View upcoming masterclass dates and book your place →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITATOR -->
+<section class="workshop-section">
+  <div class="workshop-inner">
+    <span class="section-label">Your facilitator</span>
+    <h2 class="section-title">Meet your facilitator</h2>
+    <div class="facilitator-name">Dr Claire Moran</div>
+    <p>Dr Claire Moran is a qualitative researcher and educator with extensive experience delivering workshops and masterclasses for universities and researchers across Australia and internationally.</p>
+    <p>Claire holds a PhD in Health Psychology from the University of Queensland, where she received the Dean's Award for Outstanding Research Higher Degree Theses.</p>
+    <p>Her teaching combines methodological knowledge, practical research experience and an accessible approach to explaining complex concepts.</p>
+    <p style="margin-bottom:0;">Through real examples, interactive learning and thoughtful discussion, Claire helps researchers navigate the complexities of qualitative research and develop greater confidence in their methodological decisions.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="workshop-section">
+  <div class="workshop-inner">
+    <span class="section-label">FAQs</span>
+    <h2 class="section-title">Frequently asked questions</h2>
+
+    <div class="faq-accordion">
+      <button type="button" class="faq-accordion-trigger" onclick="qrdToggleAccordion(this)">
+        <span class="faq-accordion-question">Do I need previous experience with qualitative research?</span>
+        <span class="faq-accordion-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"></line><line x1="1" y1="6" x2="11" y2="6"></line></svg></span>
+      </button>
+      <div class="faq-accordion-body">
+        <div class="faq-accordion-content">
+          <p>No extensive prior experience is required. The masterclass introduces key theoretical and methodological concepts and is suitable for researchers who are developing their understanding of qualitative research design.</p>
+          <p>However, the training is comprehensive and moves beyond introductory concepts into their practical application.</p>
+          <p>If you're completely new to qualitative research, our <a href="https://www.eventbrite.com.au/e/1991325605491" target="_blank">Essentials of Qualitative Research</a> course can provide a useful foundation before attending.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-accordion">
+      <button type="button" class="faq-accordion-trigger" onclick="qrdToggleAccordion(this)">
+        <span class="faq-accordion-question">Do I need to have a research project already underway?</span>
+        <span class="faq-accordion-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"></line><line x1="1" y1="6" x2="11" y2="6"></line></svg></span>
+      </button>
+      <div class="faq-accordion-body">
+        <div class="faq-accordion-content">
+          <p>No. The masterclass is particularly useful if you're planning a project, developing a proposal or refining your research design.</p>
+          <p>Having a research topic, question or project in mind will help you apply the activities to your own work, but your research design does not need to be finalised.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-accordion">
+      <button type="button" class="faq-accordion-trigger" onclick="qrdToggleAccordion(this)">
+        <span class="faq-accordion-question">Is this masterclass suitable for PhD students?</span>
+        <span class="faq-accordion-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"></line><line x1="1" y1="6" x2="11" y2="6"></line></svg></span>
+      </button>
+      <div class="faq-accordion-body">
+        <div class="faq-accordion-content">
+          <p>Yes. The masterclass is particularly relevant to PhD and postgraduate researchers who are developing research questions, preparing proposals or working through methodological decisions.</p>
+          <p>It can also be valuable for researchers who want to revisit and strengthen the theoretical foundations of an existing study.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-accordion">
+      <button type="button" class="faq-accordion-trigger" onclick="qrdToggleAccordion(this)">
+        <span class="faq-accordion-question">Is the masterclass suitable for mixed methods research?</span>
+        <span class="faq-accordion-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"></line><line x1="1" y1="6" x2="11" y2="6"></line></svg></span>
+      </button>
+      <div class="faq-accordion-body">
+        <div class="faq-accordion-content">
+          <p>Yes. Researchers undertaking mixed methods projects can benefit from developing a stronger understanding of the qualitative component of their research.</p>
+          <p>The masterclass focuses on qualitative research design rather than providing comprehensive training in mixed methods integration.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-accordion">
+      <button type="button" class="faq-accordion-trigger" onclick="qrdToggleAccordion(this)">
+        <span class="faq-accordion-question">Will I learn about ontology and epistemology?</span>
+        <span class="faq-accordion-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"></line><line x1="1" y1="6" x2="11" y2="6"></line></svg></span>
+      </button>
+      <div class="faq-accordion-body">
+        <div class="faq-accordion-content">
+          <p>Yes. These are important components of the masterclass.</p>
+          <p>You'll explore ontology, epistemology, axiology and research paradigms, including how these concepts relate to the practical decisions you make when designing a qualitative study.</p>
+          <p>The focus is on making theoretical concepts understandable and helping you apply them meaningfully to your own research.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-accordion">
+      <button type="button" class="faq-accordion-trigger" onclick="qrdToggleAccordion(this)">
+        <span class="faq-accordion-question">Will I have opportunities to work on my own research project?</span>
+        <span class="faq-accordion-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"></line><line x1="1" y1="6" x2="11" y2="6"></line></svg></span>
+      </button>
+      <div class="faq-accordion-body">
+        <div class="faq-accordion-content">
+          <p>Yes. The masterclass includes practical activities and guided reflection designed to help you consider your own research questions, theoretical position and methodological choices.</p>
+          <p>You'll also have opportunities to discuss ideas with other researchers and consider how the concepts explored during the training apply to your project.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-accordion">
+      <button type="button" class="faq-accordion-trigger" onclick="qrdToggleAccordion(this)">
+        <span class="faq-accordion-question">Will we learn how to analyse qualitative data?</span>
+        <span class="faq-accordion-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"></line><line x1="1" y1="6" x2="11" y2="6"></line></svg></span>
+      </button>
+      <div class="faq-accordion-body">
+        <div class="faq-accordion-content">
+          <p>The masterclass introduces different approaches to qualitative analysis and explores how researchers can select an appropriate analytical approach based on their research questions and theoretical assumptions.</p>
+          <p>However, it does not provide the same detailed, step-by-step analytical training as a dedicated analysis masterclass.</p>
+          <p>If you're specifically interested in learning how to undertake Reflexive Thematic Analysis, our <a href="https://thequalitativeresearchinstitute.com/reflexive-thematic-analysis-masterclass/" target="_blank">Reflexive Thematic Analysis Masterclass</a> provides more focused, hands-on training.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-accordion">
+      <button type="button" class="faq-accordion-trigger" onclick="qrdToggleAccordion(this)">
+        <span class="faq-accordion-question">Will we cover the use of AI in qualitative research design?</span>
+        <span class="faq-accordion-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"></line><line x1="1" y1="6" x2="11" y2="6"></line></svg></span>
+      </button>
+      <div class="faq-accordion-body">
+        <div class="faq-accordion-content">
+          <p>This masterclass focuses on the methodological foundations and practical decisions involved in qualitative research design, rather than the use of AI tools.</p>
+          <p>If you're interested in exploring how AI can support research planning, literature reviews, data analysis and academic writing, we also offer a dedicated Using AI in Qualitative Research Masterclass. This two-day masterclass explores the opportunities, limitations and ethical considerations associated with using AI across the qualitative research process.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-accordion">
+      <button type="button" class="faq-accordion-trigger" onclick="qrdToggleAccordion(this)">
+        <span class="faq-accordion-question">What if I can't attend the live masterclass?</span>
+        <span class="faq-accordion-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"></line><line x1="1" y1="6" x2="11" y2="6"></line></svg></span>
+      </button>
+      <div class="faq-accordion-body">
+        <div class="faq-accordion-content">
+          <p>If you can't attend the live sessions, you can still access the training through our on-demand Research Design Masterclass.</p>
+          <p>The on-demand option allows you to work through the training at your own pace, at a time that suits you.</p>
+          <p><a href="https://www.eventbrite.com/cc/qualitative-research-design-masterclass-4018553" target="_blank">Explore and book the on-demand masterclass</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-accordion">
+      <button type="button" class="faq-accordion-trigger" onclick="qrdToggleAccordion(this)">
+        <span class="faq-accordion-question">Can I access additional support after the masterclass?</span>
+        <span class="faq-accordion-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"></line><line x1="1" y1="6" x2="11" y2="6"></line></svg></span>
+      </button>
+      <div class="faq-accordion-body">
+        <div class="faq-accordion-content">
+          <p>Yes. If you'd like personalised guidance with your own research project, you can arrange additional one-on-one consultations with Claire.</p>
+          <p>Alternatively, you can join the <a href="https://thequalitativeresearchinstitute.com/research-circle/" target="_blank">Research Circle</a> for ongoing research support, access to all individual training programmes, monthly Q&A and momentum sessions, and a supportive community of researchers.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-accordion">
+      <button type="button" class="faq-accordion-trigger" onclick="qrdToggleAccordion(this)">
+        <span class="faq-accordion-question">Can the cost of this masterclass be credited towards the Research Circle?</span>
+        <span class="faq-accordion-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"></line><line x1="1" y1="6" x2="11" y2="6"></line></svg></span>
+      </button>
+      <div class="faq-accordion-body">
+        <div class="faq-accordion-content">
+          <p>Yes. If you join the <a href="https://thequalitativeresearchinstitute.com/research-circle/" target="_blank">Research Circle</a> within two weeks of attending this masterclass, the full cost of your masterclass ($595 AUD) will be credited towards your membership fee.</p>
+          <p>The Research Circle is a 6- or 12-month membership that includes access to all individual training programmes, personalised support from Claire, monthly Q&A and momentum sessions, and a community of like-minded researchers.</p>
+          <p>It's an opportunity to build on what you've learned in the masterclass while accessing ongoing guidance, training and support as your research progresses.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-strip">
+  <div class="container">
+    <h2>Ready to develop your qualitative research design?</h2>
+    <p>Join Dr Claire Moran for two days of interactive, practical and theoretically informed learning. Develop a clearer understanding of qualitative research design, strengthen the connections between your research questions, theoretical assumptions and methodological choices, and gain the confidence to make and justify decisions about your own project.</p>
+    <div class="cta-meta">Two days · Live online · 12 hours · $595 AUD per person (including GST)</div>
+    <a href="https://www.eventbrite.com/cc/qualitative-research-design-masterclass-4018553" target="_blank" class="btn-primary">View upcoming dates and book your place →</a>
+  </div>
+</section>
+
+<script>
+  function qrdShowDayTab(day, btn) {
+    document.querySelectorAll('.cover-tab-panel').forEach(function(p) { p.classList.remove('active'); });
+    document.querySelectorAll('.cover-tab-btn').forEach(function(b) { b.classList.remove('active'); });
+    document.getElementById('coverTab' + day).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function qrdToggleAccordion(trigger) {
+    const accordion = trigger.closest('.faq-accordion');
+    const isOpen = accordion.classList.contains('open');
+    document.querySelectorAll('.faq-accordion.open').forEach(function(a) {
+      a.classList.remove('open');
+    });
+    if (!isOpen) {
+      accordion.classList.add('open');
+    }
+  }
+</script>
+
+</body>
+</html>
