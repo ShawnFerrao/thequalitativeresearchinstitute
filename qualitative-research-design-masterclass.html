@@ -150,6 +150,28 @@
   .testi-author strong { display: block; font-size: 0.9rem; color: var(--navy); font-weight: 600; }
   .testi-author span { font-size: 0.82rem; color: var(--muted); }
 
+  /* ── SPLIT (text + image) SECTIONS ── */
+  .split-wrap {
+    max-width: 900px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem; align-items: start;
+  }
+  .split-wrap.reverse .split-img { order: 2; }
+  .split-wrap.reverse .split-content { order: 1; }
+  .split-img img {
+    width: 100%; height: auto; aspect-ratio: 4 / 3;
+    object-fit: cover; object-position: center 30%;
+    border-radius: 10px; display: block;
+    box-shadow: 0 12px 40px rgba(26,39,68,0.12);
+  }
+  .split-content { max-width: 100%; }
+  .split-heading { max-width: 900px; margin: 0 auto 2rem; }
+  @media (max-width: 800px) {
+    .split-wrap { grid-template-columns: 1fr; gap: 1.5rem; }
+    .split-wrap .split-img { order: 1 !important; }
+    .split-wrap .split-content { order: 2 !important; }
+  }
+
   /* ── DAY 1 / DAY 2 TABS ── */
   .cover-tabs {
     display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem;
@@ -269,13 +291,20 @@
 
 <!-- INTRO -->
 <section class="workshop-section">
-  <div class="workshop-inner">
+  <div class="split-heading">
     <span class="section-label">Overview</span>
     <h2 class="section-title">Develop a coherent and well-justified qualitative research design</h2>
-    <p>Designing a qualitative research project involves making a series of interconnected decisions. From developing your research questions and identifying your theoretical position to selecting appropriate methods and approaches to analysis, each decision shapes the direction and quality of your research.</p>
-    <p>For many researchers, understanding how these elements fit together can feel overwhelming. Concepts such as ontology, epistemology and methodology can seem abstract, particularly when you're trying to translate them into practical research decisions.</p>
-    <p>In this comprehensive two-day masterclass, Dr Claire Moran guides you through the full arc of qualitative research design, helping you understand how the different components of a research project connect and why methodological coherence matters.</p>
-    <p style="margin-bottom:0;">Through practical activities, real research examples and guided reflection on your own project, you'll develop a clearer understanding of the choices available to you and greater confidence in explaining and justifying your research design.</p>
+  </div>
+  <div class="split-wrap">
+    <div class="split-img">
+      <img src="http://thequalitativeresearchinstitute.com/wp-content/uploads/2026/11/Action-Shot-34.png" alt="Qualitative Research Design Masterclass">
+    </div>
+    <div class="split-content">
+      <p>Designing a qualitative research project involves making a series of interconnected decisions. From developing your research questions and identifying your theoretical position to selecting appropriate methods and approaches to analysis, each decision shapes the direction and quality of your research.</p>
+      <p>For many researchers, understanding how these elements fit together can feel overwhelming. Concepts such as ontology, epistemology and methodology can seem abstract, particularly when you're trying to translate them into practical research decisions.</p>
+      <p>In this comprehensive two-day masterclass, Dr Claire Moran guides you through the full arc of qualitative research design, helping you understand how the different components of a research project connect and why methodological coherence matters.</p>
+      <p style="margin-bottom:0;">Through practical activities, real research examples and guided reflection on your own project, you'll develop a clearer understanding of the choices available to you and greater confidence in explaining and justifying your research design.</p>
+    </div>
   </div>
 </section>
 
