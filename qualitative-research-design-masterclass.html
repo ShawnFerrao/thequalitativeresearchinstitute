@@ -27,7 +27,13 @@
   }
 
   button { -webkit-appearance: none; appearance: none; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
-  button:focus { outline: none; }
+  /* Keep focus rings for keyboard users -- only suppress the default
+     outline for mouse/touch clicks, which :focus-visible already does
+     natively in modern browsers. */
+  button:focus:not(:focus-visible) { outline: none; }
+  button:focus-visible, a:focus-visible {
+    outline: 2px solid var(--mid-blue); outline-offset: 2px;
+  }
   a { -webkit-tap-highlight-color: transparent; }
 
   body {
@@ -166,6 +172,9 @@
   }
   .split-content { max-width: 100%; }
   .split-heading { max-width: 900px; margin: 0 auto 2rem; }
+  @media (max-width: 1024px) {
+    .split-wrap { gap: 2rem; }
+  }
   @media (max-width: 800px) {
     .split-wrap { grid-template-columns: 1fr; gap: 1.5rem; }
     .split-wrap .split-img { order: 1 !important; }
@@ -195,6 +204,7 @@
   .cover-tab-btn:active {
     background: none !important; border: none !important;
     padding: 0.9rem 0.25rem; margin-right: 1.75rem; margin-bottom: -1px;
+    min-height: 44px; display: inline-flex; align-items: center;
     font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 500;
     color: var(--muted); cursor: pointer;
     border-bottom: 2px solid transparent !important;
@@ -286,6 +296,13 @@
     .prog-price-row { flex-direction: column; align-items: stretch; }
     .prog-price-row .btn-primary { margin-top: 0.5rem; }
     .learn-banner-img { aspect-ratio: 4 / 3 !important; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-accordion-body, .faq-accordion-icon, .cover-tab-btn, .btn-primary,
+    .faq-accordion-trigger, .faq-accordion-question, .faq-accordion-icon svg {
+      transition-duration: 0.01ms !important;
+    }
   }
 </style>
 </head>
