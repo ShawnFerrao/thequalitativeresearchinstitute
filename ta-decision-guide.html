@@ -543,8 +543,33 @@ canvas { display: block; width: 100%; }
   .page-intro { padding: 2.5rem 1.25rem 2rem; }
   .q-block { padding: 1.35rem 1.25rem; }
   .page-body { padding: 2rem 1rem 3rem; gap: 1.5rem; }
-  .cong-table { font-size: 0.75rem; }
-  .cong-table th, .cong-table td { padding: 0.6rem 0.65rem; }
+  /* Phone: the 4-column table becomes one card per feature, with each
+     approach's answer on its own labelled row */
+  .cong-table, .cong-table tbody, .cong-table tr, .cong-table td { display: block; width: 100%; }
+  .cong-table thead { display: none; }
+  .cong-table tbody { display: flex; flex-direction: column; gap: 0.85rem; }
+  .cong-table tr {
+    border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+    background: var(--warm-white);
+  }
+  .cong-table tbody td:first-child {
+    width: 100%; padding: 0.7rem 1rem; font-size: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .cong-table tbody td[data-label] {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+    padding: 0.6rem 1rem; font-size: 0.88rem; text-align: right;
+    border-bottom: 1px solid var(--border);
+  }
+  .cong-table tbody tr td:last-child { border-bottom: none; }
+  .cong-table tbody tr:last-child td:not(:last-child) { border-bottom: 1px solid var(--border); }
+  .cong-table tbody td[data-label]::before {
+    content: attr(data-label); flex-shrink: 0; text-align: left;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .cong-table td.td-cr::before  { color: #2d4a8a; }
+  .cong-table td.td-cf::before  { color: #a85d20; }
+  .cong-table td.td-rta::before { color: #1a5c3a; }
   .score-bar-row { flex-wrap: wrap; }
   .score-bar-label { width: 100%; }
   .score-bar-pct { width: 100%; text-align: left; }
@@ -813,39 +838,39 @@ canvas { display: block; width: 100%; }
       <tbody>
         <tr>
           <td>Primary analytic aim</td>
-          <td>To identify themes</td>
-          <td>To create themes</td>
-          <td>To actively generate themes</td>
+          <td class="td-cr" data-label="Coding Reliability TA">To identify themes</td>
+          <td class="td-cf" data-label="Codebook / Coding Frame TA">To create themes</td>
+          <td class="td-rta" data-label="Reflexive TA">To actively generate themes</td>
         </tr>
         <tr>
           <td>Inter-rater reliability</td>
-          <td>Required</td>
-          <td>Not standard</td>
-          <td>Inappropriate</td>
+          <td class="td-cr" data-label="Coding Reliability TA">Required</td>
+          <td class="td-cf" data-label="Codebook / Coding Frame TA">Not standard</td>
+          <td class="td-rta" data-label="Reflexive TA">Inappropriate</td>
         </tr>
         <tr>
           <td>Fixed codebook</td>
-          <td>Required</td>
-          <td>Evolving</td>
-          <td>Inappropriate</td>
+          <td class="td-cr" data-label="Coding Reliability TA">Required</td>
+          <td class="td-cf" data-label="Codebook / Coding Frame TA">Evolving</td>
+          <td class="td-rta" data-label="Reflexive TA">Inappropriate</td>
         </tr>
         <tr>
           <td>Multiple coders</td>
-          <td>Usually</td>
-          <td>Often</td>
-          <td>Inappropriate</td>
+          <td class="td-cr" data-label="Coding Reliability TA">Usually</td>
+          <td class="td-cf" data-label="Codebook / Coding Frame TA">Often</td>
+          <td class="td-rta" data-label="Reflexive TA">Inappropriate</td>
         </tr>
         <tr>
           <td>Reflexivity statements</td>
-          <td>Not central</td>
-          <td>Encouraged</td>
-          <td>Essential</td>
+          <td class="td-cr" data-label="Coding Reliability TA">Not central</td>
+          <td class="td-cf" data-label="Codebook / Coding Frame TA">Encouraged</td>
+          <td class="td-rta" data-label="Reflexive TA">Essential</td>
         </tr>
         <tr>
           <td>Themes described as</td>
-          <td>Topic summaries</td>
-          <td>Patterned responses</td>
-          <td>Constructed meanings</td>
+          <td class="td-cr" data-label="Coding Reliability TA">Topic summaries</td>
+          <td class="td-cf" data-label="Codebook / Coding Frame TA">Patterned responses</td>
+          <td class="td-rta" data-label="Reflexive TA">Constructed meanings</td>
         </tr>
       </tbody>
     </table>
@@ -866,31 +891,53 @@ const SCORES = [
 
 // ── CHART DRAWING ────────────────────────────────────────────
 
+// Sizes a canvas to its CSS width at the device's pixel ratio so charts
+// stay sharp on retina phones. Returns a 2D context in CSS pixels.
+function prepCanvas(canvas, H) {
+  const W = canvas.offsetWidth || 480;
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+  canvas.style.height = H + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  return { ctx, W };
+}
+
 function drawSpectrumChart(totals) {
   const canvas = document.getElementById('spectrumCanvas');
-  const W = canvas.offsetWidth || 480;
-  const H = 170;
-  canvas.width = W;
-  canvas.height = H;
-  const ctx = canvas.getContext('2d');
-  ctx.clearRect(0, 0, W, H);
-
-  const PAD = 20;
-  const trackY = 96;
-  const trackW = W - PAD * 2;
-
-  const positions = { CR: 0.08, CF: 0.5, RTA: 0.92 };
+  const PAD = 4;
+  const positions = { CR: 0.06, CF: 0.5, RTA: 0.94 };
   const colors    = { CR: '#2d4a8a', CF: '#a85d20', RTA: '#1a5c3a' };
   const labels    = { CR: 'Coding Reliability', CF: 'Codebook TA', RTA: 'Reflexive TA' };
+  const capL = '← Structured / categorical', capR = 'Interpretive / reflexive →';
 
-  // Axis captions — top corners, well clear of everything else
+  // Measure first so the layout can adapt to narrow (phone) widths
+  const probe = document.createElement('canvas').getContext('2d');
+  const W0 = canvas.offsetWidth || 480, trackW0 = W0 - PAD * 2;
+  probe.font = '500 10px Inter, Arial, sans-serif';
+  const capsStack = probe.measureText(capL).width + probe.measureText(capR).width + 16 > trackW0;
+  probe.font = '600 10.5px Inter, Arial, sans-serif';
+  const wCR = probe.measureText(labels.CR).width, wCF = probe.measureText(labels.CF).width,
+        wRTA = probe.measureText(labels.RTA).width;
+  const cfX = PAD + positions.CF * trackW0;
+  const crRight = PAD + wCR, rtaLeft = PAD + trackW0 - wRTA;
+  const cfDrop = crRight + 10 > cfX - wCF / 2 || cfX + wCF / 2 + 10 > rtaLeft;
+
+  const trackY = capsStack ? 108 : 96;
+  const H = trackY + (cfDrop ? 52 : 36);
+  const { ctx, W } = prepCanvas(canvas, H);
+  const trackW = W - PAD * 2;
+
+  // Axis captions: side by side, or stacked on two lines when narrow
   ctx.fillStyle = '#9ca3af';
   ctx.font = '500 10px Inter, Arial, sans-serif';
-  ctx.textAlign = 'left';
   ctx.textBaseline = 'top';
-  ctx.fillText('← Structured / categorical', PAD, 6);
+  ctx.textAlign = 'left';
+  ctx.fillText(capL, PAD, 6);
   ctx.textAlign = 'right';
-  ctx.fillText('Interpretive / reflexive →', PAD + trackW, 6);
+  ctx.fillText(capR, PAD + trackW, capsStack ? 22 : 6);
 
   // Gradient track
   const grad = ctx.createLinearGradient(PAD, 0, PAD + trackW, 0);
@@ -902,7 +949,8 @@ function drawSpectrumChart(totals) {
   ctx.fillStyle = grad;
   ctx.fill();
 
-  // Approach markers + labels below the track
+  // Approach markers + labels below the track. Edge labels anchor inward;
+  // the middle label drops to a second line if it would collide.
   Object.keys(positions).forEach(key => {
     const x = PAD + positions[key] * trackW;
     ctx.beginPath();
@@ -915,15 +963,20 @@ function drawSpectrumChart(totals) {
 
     ctx.fillStyle = colors[key];
     ctx.font = '600 10.5px Inter, Arial, sans-serif';
-    // Anchor edge labels inward so they never clip
-    if (positions[key] < 0.2)      ctx.textAlign = 'left';
-    else if (positions[key] > 0.8) ctx.textAlign = 'right';
-    else                           ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
-    const lx = positions[key] < 0.2 ? Math.max(x - 8, PAD)
-             : positions[key] > 0.8 ? Math.min(x + 8, PAD + trackW)
-             : x;
-    ctx.fillText(labels[key], lx, trackY + 16);
+    let lx = x, ly = trackY + 16;
+    if (key === 'CR')       { ctx.textAlign = 'left';  lx = PAD; }
+    else if (key === 'RTA') { ctx.textAlign = 'right'; lx = PAD + trackW; }
+    else {
+      ctx.textAlign = 'center';
+      if (cfDrop) {
+        ly = trackY + 32;
+        ctx.beginPath();                       // short leader line to its marker
+        ctx.moveTo(x, trackY + 10); ctx.lineTo(x, ly - 3);
+        ctx.strokeStyle = colors[key]; ctx.lineWidth = 1; ctx.stroke();
+      }
+    }
+    ctx.fillText(labels[key], lx, ly);
   });
 
   // User position: weighted average
@@ -935,14 +988,10 @@ function drawSpectrumChart(totals) {
   // Callout bubble above the marker, with a stem down to it
   const bubbleText = 'Your study';
   ctx.font = '700 11px Inter, Arial, sans-serif';
-  const tw = ctx.measureText(bubbleText).width;
-  const bw = tw + 22, bh = 24;
-  // Keep bubble inside canvas
-  let bx = userX - bw / 2;
-  bx = Math.max(PAD, Math.min(bx, PAD + trackW - bw));
+  const bw = ctx.measureText(bubbleText).width + 22, bh = 24;
+  const bx = Math.max(PAD, Math.min(userX - bw / 2, PAD + trackW - bw));
   const by = trackY - 62;
 
-  // Stem
   ctx.beginPath();
   ctx.moveTo(userX, by + bh);
   ctx.lineTo(userX, trackY - 12);
@@ -952,7 +1001,6 @@ function drawSpectrumChart(totals) {
   ctx.stroke();
   ctx.setLineDash([]);
 
-  // Bubble
   ctx.beginPath();
   ctx.roundRect(bx, by, bw, bh, 12);
   ctx.fillStyle = '#c8a352';
@@ -978,53 +1026,51 @@ function drawSpectrumChart(totals) {
 
 function drawScoreChart(totals, winnerKey) {
   const canvas = document.getElementById('scoreCanvas');
-  const W = canvas.offsetWidth || 480;
-  const H = 170;
-  canvas.width = W;
-  canvas.height = H;
-  const ctx = canvas.getContext('2d');
-  ctx.clearRect(0, 0, W, H);
-
   const rows = [
     { key: 'CR',  label: 'Coding Reliability', color: '#2d4a8a', pts: totals.CR  },
     { key: 'CF',  label: 'Codebook TA',        color: '#a85d20', pts: totals.CF  },
     { key: 'RTA', label: 'Reflexive TA',       color: '#1a5c3a', pts: totals.RTA },
   ];
-  // Winner first — natural reading order
-  rows.sort((a, b) => b.pts - a.pts);
+  rows.sort((a, b) => b.pts - a.pts);          // winner first
+  const total = rows.reduce((s, r) => s + r.pts, 0);
+  const PAD = 4, barH = 18;
 
-  const total  = rows.reduce((s, r) => s + r.pts, 0);
-  const PAD    = 20;
+  // Does "Name · Best match" + "Strong alignment" fit on one line?
+  const probe = document.createElement('canvas').getContext('2d');
+  const trackW0 = (canvas.offsetWidth || 480) - PAD * 2;
+  probe.font = '700 11px Inter, Arial, sans-serif';
+  const oneLine = rows.every(r => {
+    const pct = total > 0 ? Math.round(r.pts / total * 100) : 0;
+    const name = r.label + (r.key === winnerKey ? '  ·  Best match' : '');
+    return probe.measureText(name).width + probe.measureText(alignmentLabel(pct)).width + 16 <= trackW0;
+  });
+  const rowH = oneLine ? 52 : 70;
+  const { ctx, W } = prepCanvas(canvas, rows.length * rowH + 4);
   const trackW = W - PAD * 2;
-  const rowH   = 52;
-  const barH   = 18;
 
   rows.forEach((row, i) => {
-    const y = i * rowH + 8;
+    const y = i * rowH + 4;
     const pct  = total > 0 ? Math.round(row.pts / total * 100) : 0;
     const barW = Math.max((pct / 100) * trackW, pct > 0 ? 24 : 0);
     const isWinner = row.key === winnerKey;
+    const barY = y + 20;
 
-    // Label line above the bar: name left, % right — no overlap possible
     ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
     ctx.fillStyle = isWinner ? row.color : '#6b7280';
     ctx.font = (isWinner ? '700' : '500') + ' 11px Inter, Arial, sans-serif';
-    ctx.textAlign = 'left';
     ctx.fillText(row.label + (isWinner ? '  ·  Best match' : ''), PAD, y + 12);
 
-    ctx.textAlign = 'right';
+    // Alignment label: right of the name, or under the bar when narrow
     ctx.font = (isWinner ? '700' : '600') + ' 11px Inter, Arial, sans-serif';
     ctx.fillStyle = isWinner ? row.color : '#9ca3af';
-    ctx.fillText(alignmentLabel(pct), PAD + trackW, y + 12);
+    if (oneLine) { ctx.textAlign = 'right'; ctx.fillText(alignmentLabel(pct), PAD + trackW, y + 12); }
+    else         { ctx.textAlign = 'left';  ctx.fillText(alignmentLabel(pct), PAD, barY + barH + 15); }
 
-    // Track
-    const barY = y + 20;
     ctx.beginPath();
     ctx.roundRect(PAD, barY, trackW, barH, barH / 2);
     ctx.fillStyle = '#e9ecf5';
     ctx.fill();
-
-    // Fill
     if (barW > 0) {
       ctx.beginPath();
       ctx.roundRect(PAD, barY, barW, barH, barH / 2);
@@ -1042,12 +1088,24 @@ function showCharts(totals, winnerKey) {
   const bc = document.getElementById('scoreCanvas');
   sc.style.display = 'block';
   bc.style.display = 'block';
+  lastChartData = { totals, winnerKey };
   // Use rAF so canvas has correct offsetWidth
   requestAnimationFrame(() => {
     drawSpectrumChart(totals);
     drawScoreChart(totals, winnerKey);
   });
 }
+
+// Redraw the charts at the new width when a phone rotates or the window resizes
+let lastChartData = null, chartResizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(chartResizeTimer);
+  chartResizeTimer = setTimeout(() => {
+    if (!lastChartData || document.getElementById('scoreCanvas').style.display === 'none') return;
+    drawSpectrumChart(lastChartData.totals);
+    drawScoreChart(lastChartData.totals, lastChartData.winnerKey);
+  }, 150);
+});
 
 function hideCharts() {
   document.getElementById('spectrumPlaceholder').style.display = '';
