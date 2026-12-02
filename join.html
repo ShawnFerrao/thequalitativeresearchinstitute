@@ -3,10 +3,10 @@
      Paste into an Elementor HTML widget on a full-width page
      (no sidebar). Set noindex in Yoast → Advanced.
 
-     The "Keep me posted" form submits through a hidden Elementor
-     Form widget on the same page with HTML ID "JoinNotReady"
-     (fields: Name → custom ID "name", Email → custom ID "email"),
-     whose Mailchimp action applies the tag
+     The "Keep me posted" form submits through the hidden Elementor
+     Form widget in the Footer template with HTML ID "JoinNotReady"
+     (custom IDs "Fname", "Lname", "email"; the name typed here is
+     split into first/last), whose Mailchimp action applies the tag
      "Webinar Dec 26 – not ready".
 ════════════════════════════════════════════════════════ -->
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -286,9 +286,16 @@
       return;
     }
 
-    var nameEl  = ef.querySelector('#form-field-name');
+    // Split the single "Name" input into the hidden form's First/Last fields
+    var fullName = document.getElementById('jnName').value.trim().replace(/\s+/g, ' ');
+    var spaceAt  = fullName.indexOf(' ');
+    var firstName = spaceAt === -1 ? fullName : fullName.slice(0, spaceAt);
+    var lastName  = spaceAt === -1 ? '' : fullName.slice(spaceAt + 1);
+    var fnameEl = ef.querySelector('#form-field-Fname');
+    var lnameEl = ef.querySelector('#form-field-Lname');
     var emailEl = ef.querySelector('#form-field-email');
-    if (nameEl)  nameEl.value  = document.getElementById('jnName').value.trim();
+    if (fnameEl) fnameEl.value = firstName;
+    if (lnameEl) lnameEl.value = lastName;
     if (emailEl) emailEl.value = document.getElementById('jnEmail').value.trim();
 
     btn.disabled = true;
