@@ -43,6 +43,15 @@
     .footer-logo-img { height: 36px !important; }
   }
   .footer-brand p { font-family: 'Inter', sans-serif; color: rgba(255,255,255,0.5); line-height: 1.7; margin-top: 0.5rem; }
+  /* Email, phone and location each on their own line. The phone is a real
+     tel: link so iOS doesn't auto-detect it and colour it pink, and it never
+     breaks mid-number. */
+  .footer-brand .footer-contact { display: flex; flex-direction: column; gap: 0.15rem; margin-top: 0.75rem; }
+  .footer-contact a, .footer-contact a:visited {
+    color: rgba(255,255,255,0.55) !important; text-decoration: none; width: fit-content;
+  }
+  .footer-contact a:hover { color: #fff !important; }
+  .footer-contact a[href^="tel:"] { white-space: nowrap; }
   footer h4 {
     color: #fff; font-weight: 500; margin-bottom: 1rem;
     font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em;
@@ -86,9 +95,10 @@
     <div class="footer-brand">
       <img src="http://thequalitativeresearchinstitute.com/wp-content/uploads/2026/10/Transparent-Primary-Logo-White.png" alt="The Qualitative Research Institute" class="footer-logo-img">
       <p>Expert qualitative research training and support to help you move your research forward with clarity and confidence.</p>
-      <p style="margin-top:0.5rem;">
-        <a href="mailto:hello@thequalitativeresearchinstitute.com" style="color:rgba(255,255,255,0.55);">hello@thequalitativeresearchinstitute.com</a> · +61 (0)400 065 945<br>
-        Mount Gravatt, Brisbane
+      <p class="footer-contact">
+        <a href="mailto:hello@thequalitativeresearchinstitute.com">hello@thequalitativeresearchinstitute.com</a>
+        <a href="tel:+61400065945">+61 (0)400 065 945</a>
+        <span>Mount Gravatt, Brisbane</span>
       </p>
     </div>
     <div>
