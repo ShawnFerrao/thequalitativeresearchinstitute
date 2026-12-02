@@ -135,9 +135,14 @@ body {
   width: 100%;
   font-family: 'Poppins', sans-serif;
   transition: border-color 0.15s, background 0.15s;
+  /* The Hello Elementor theme gives every <button> white-space: nowrap,
+     which pushed the option text off the side of phone screens. */
+  white-space: normal; min-width: 0; max-width: 100%;
+  font-size: inherit; font-weight: inherit; color: inherit; line-height: normal;
 }
-.opt:hover { border-color: #a8bedc; background: #f5f8fd; }
-.opt.selected { border-color: var(--navy); background: #edf1fa; }
+.opt:hover, .opt:focus { border-color: #a8bedc; background: #f5f8fd; color: inherit; }
+.opt.selected, .opt.selected:hover, .opt.selected:focus { border-color: var(--navy); background: #edf1fa; }
+.opt:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 
 .opt-radio {
   flex-shrink: 0;
@@ -152,7 +157,7 @@ body {
 .opt-dot { width: 7px; height: 7px; border-radius: 50%; background: #fff; opacity: 0; transition: opacity 0.12s; }
 .opt.selected .opt-dot { opacity: 1; }
 
-.opt-content { flex: 1; }
+.opt-content { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .opt-label { display: block; font-size: 0.875rem; font-weight: 500; color: var(--navy); margin-bottom: 0.1rem; line-height: 1.35; }
 .opt-note { font-size: 0.75rem; color: var(--muted); font-family: 'Inter', sans-serif; line-height: 1.45; }
 
@@ -344,8 +349,9 @@ body {
   border-radius: 6px; padding: 0.55rem 1rem;
   font-family: 'Poppins', sans-serif; font-size: 0.78rem; font-weight: 400;
   cursor: pointer; transition: background 0.15s; width: 100%;
+  white-space: normal;
 }
-.btn-retake:hover { background: rgba(255,255,255,0.15); color: #fff; }
+.btn-retake:hover, .btn-retake:focus { background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.15); }
 
 /* ── SCORE TRACKER ── */
 .score-bar {
@@ -509,8 +515,8 @@ canvas { display: block; width: 100%; }
   font-family: 'Inter', sans-serif; font-size: 0.82rem;
 }
 .cong-table th, .cong-table td {
-  padding: 0.8rem 1rem; text-align: left;
-  border-bottom: 1px solid var(--border);
+  padding: 0.8rem 1rem; text-align: left; vertical-align: top;
+  border: 0; border-bottom: 1px solid var(--border);   /* clear the theme's grey cell borders */
   line-height: 1.45;
 }
 .cong-table thead th {
