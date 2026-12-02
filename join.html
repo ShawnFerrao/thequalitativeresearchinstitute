@@ -305,7 +305,9 @@
     btn.disabled = true;
     btn.textContent = 'Sending…';
 
-    function done(ok) {
+    // reason: Elementor's own error text (or a timeout note), shown so a
+    // failed submission says WHY instead of a generic message.
+    function done(ok, reason) {
       observer.disconnect(); clearTimeout(timer);
       btn.disabled = false;
       btn.textContent = 'Keep me posted';
@@ -314,9 +316,22 @@
         msg.className = 'jn-form-msg is-success';
         msg.textContent = "Thanks — you're on the list. I'll be in touch.";
       } else {
+        if (window.console) console.warn('[Join form] submission failed:', reason);
         msg.className = 'jn-form-msg is-error';
-        msg.textContent = 'Something went wrong — please check your details and try again.';
+        msg.textContent = 'Sorry, that didn\'t go through' + (reason ? ' (' + reason + ')' : '') +
+          '. Please try again, or email claire@thequalitativeresearchinstitute.com.';
       }
+    }
+
+    // Collect Elementor's error text: the form-level message plus any
+    // per-field messages (e.g. an invalid email or a failed reCAPTCHA).
+    function elementorErrorText() {
+      var parts = [];
+      widget.querySelectorAll('.elementor-message-danger, .elementor-field-group .elementor-message').forEach(function (m) {
+        var t = (m.textContent || '').trim();
+        if (t && parts.indexOf(t) === -1) parts.push(t);
+      });
+      return parts.join(' ') || 'the form reported an error';
     }
 
     var widget = ef.closest('[data-id]') || ef.parentElement;
@@ -326,13 +341,16 @@
         for (var j = 0; j < nodes.length; j++) {
           var n = nodes[j];
           if (!n.classList) continue;
-          if (n.classList.contains('elementor-message-danger') || n.classList.contains('elementor-error')) { done(false); return; }
-          if (n.classList.contains('elementor-message-success') || n.classList.contains('elementor-message')) { done(true); return; }
+          // Let Elementor finish writing its messages before reading them
+          if (n.classList.contains('elementor-message-danger') || n.classList.contains('elementor-error')) {
+            setTimeout(function () { done(false, elementorErrorText()); }, 50); observer.disconnect(); return;
+          }
+          if (n.classList.contains('elementor-message-success')) { done(true); return; }
         }
       }
     });
     observer.observe(widget, { childList: true, subtree: true });
-    var timer = setTimeout(function () { done(false); }, 15000);
+    var timer = setTimeout(function () { done(false, 'no response from the form after 15 seconds'); }, 15000);
 
     // tqriSubmitWithRecaptcha is defined globally by header.html; fall back
     // to a plain submit if it isn't available on this page.
