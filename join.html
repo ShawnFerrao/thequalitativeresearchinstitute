@@ -1,0 +1,334 @@
+<!-- ════════════════════════════════════════════════════════
+     JOIN THE RESEARCH CIRCLE — /join
+     Paste into an Elementor HTML widget on a full-width page
+     (no sidebar). Set noindex in Yoast → Advanced.
+
+     The "Keep me posted" form submits through a hidden Elementor
+     Form widget on the same page with HTML ID "JoinNotReady"
+     (fields: Name → custom ID "name", Email → custom ID "email"),
+     whose Mailchimp action applies the tag
+     "Webinar Dec 26 – not ready".
+════════════════════════════════════════════════════════ -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .jn-page {
+    --jn-navy: #1a2744;
+    --jn-blue: #0D297B;
+    --jn-mid-blue: #4a6fa5;
+    --jn-light-blue: #d6e4f7;
+    --jn-cream: #f8f5f0;
+    --jn-white: #fdfcfa;
+    --jn-text: #2a2a2a;
+    --jn-muted: #5b6472;
+    --jn-accent: #DDA15E;
+    --jn-gold: #D3B574;
+    --jn-border: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    color: var(--jn-text);
+    background: var(--jn-white);
+    line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+  }
+  .jn-page *, .jn-page *::before, .jn-page *::after { box-sizing: border-box; }
+  .jn-page h1, .jn-page h2, .jn-page h3 { font-family: 'Poppins', sans-serif; margin: 0; }
+  .jn-page p { margin: 0; }
+  .jn-wrap { max-width: 640px; margin: 0 auto; padding: 0 1.25rem; }
+
+  /* ── HERO ── */
+  .jn-hero {
+    background: var(--jn-navy); color: #fff;
+    padding: 3rem 0 2.75rem; position: relative; overflow: hidden;
+  }
+  .jn-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 20%, rgba(45,74,138,0.55) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .jn-hero .jn-wrap { position: relative; }
+  .jn-eyebrow {
+    display: inline-block; font-family: 'Poppins', sans-serif;
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--jn-gold); margin-bottom: 0.9rem;
+  }
+  .jn-hero h1 {
+    font-size: clamp(1.9rem, 7vw, 2.6rem); font-weight: 600; line-height: 1.15;
+    margin-bottom: 0.9rem; color: #fff;
+  }
+  .jn-lede {
+    font-family: 'Poppins', sans-serif; font-weight: 400;
+    font-size: clamp(1.1rem, 4.2vw, 1.3rem); line-height: 1.4;
+    color: var(--jn-gold); margin-bottom: 1rem;
+  }
+  .jn-hero-body { font-size: 1.02rem; color: rgba(255,255,255,0.85); margin-bottom: 1.5rem; }
+
+  .jn-offer {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(211,181,116,0.45);
+    border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 1.5rem;
+    font-size: 0.98rem; color: #fff;
+  }
+  .jn-offer strong { color: var(--jn-gold); font-weight: 600; }
+
+  .jn-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; min-height: 52px; padding: 0.9rem 1.25rem;
+    border-radius: 8px; font-family: 'Poppins', sans-serif;
+    font-size: 1.02rem; font-weight: 500; text-align: center; line-height: 1.3;
+    text-decoration: none !important; cursor: pointer; border: none;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+    touch-action: manipulation;
+  }
+  .jn-btn-primary { background: var(--jn-accent) !important; color: var(--jn-navy) !important; }
+  .jn-btn-primary:hover { background: var(--jn-gold) !important; }
+  .jn-btn-secondary {
+    background: transparent !important; color: var(--jn-navy) !important;
+    border: 1.5px solid var(--jn-navy) !important;
+  }
+  .jn-btn-secondary:hover { background: var(--jn-navy) !important; color: #fff !important; }
+  .jn-btn:focus-visible, .jn-input:focus-visible { outline: 2px solid var(--jn-mid-blue); outline-offset: 2px; }
+
+  .jn-payment-note {
+    margin-top: 0.85rem; font-size: 0.88rem; line-height: 1.55;
+    color: rgba(255,255,255,0.72); text-align: center;
+  }
+
+  /* ── SECTIONS ── */
+  .jn-section { padding: 2.5rem 0; }
+  .jn-section-alt { background: var(--jn-cream); }
+  .jn-section h2 {
+    font-size: clamp(1.35rem, 5vw, 1.6rem); font-weight: 600;
+    color: var(--jn-navy); line-height: 1.25; margin-bottom: 0.5rem;
+  }
+  .jn-section-intro { color: var(--jn-muted); font-size: 1rem; margin-bottom: 1.25rem; }
+
+  .jn-card {
+    background: #fff; border: 1px solid var(--jn-border); border-radius: 12px;
+    padding: 1.5rem 1.25rem;
+  }
+  .jn-card + .jn-card { margin-top: 1rem; }
+  .jn-fine { margin-top: 0.85rem; font-size: 0.88rem; color: var(--jn-muted); text-align: center; }
+  .jn-fine a { color: var(--jn-blue); font-weight: 500; }
+
+  /* ── FORM ── */
+  .jn-form { display: flex; flex-direction: column; gap: 0.75rem; }
+  .jn-field label {
+    display: block; font-size: 0.85rem; font-weight: 500;
+    color: var(--jn-navy); margin-bottom: 0.3rem;
+  }
+  .jn-input {
+    width: 100%; min-height: 48px; padding: 0.7rem 0.9rem;
+    font-family: 'Inter', sans-serif; font-size: 16px; /* 16px stops iOS zooming on focus */
+    color: var(--jn-text); background: var(--jn-white);
+    border: 1px solid var(--jn-border); border-radius: 8px;
+  }
+  .jn-input:focus { border-color: var(--jn-mid-blue); outline: none; }
+  .jn-form-msg { display: none; font-size: 0.92rem; border-radius: 8px; padding: 0.75rem 0.9rem; }
+  .jn-form-msg.is-error { display: block; background: #fdecec; color: #9b1c1c; }
+  .jn-form-msg.is-success { display: block; background: #e7f5ec; color: #1d6b3a; }
+
+  /* ── INCLUDED ── */
+  .jn-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+  .jn-list li {
+    display: flex; gap: 0.75rem; align-items: flex-start;
+    font-size: 1rem; line-height: 1.55; color: var(--jn-text);
+  }
+  .jn-list li::before {
+    content: ''; flex-shrink: 0; width: 22px; height: 22px; margin-top: 1px;
+    border-radius: 50%; background: var(--jn-light-blue)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a2744' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+      center / 12px no-repeat;
+  }
+  .jn-new {
+    display: inline-block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--jn-navy); background: var(--jn-gold);
+    border-radius: 100px; padding: 0.1rem 0.5rem; margin-right: 0.35rem; vertical-align: 1px;
+  }
+
+  /* ── QUOTE ── */
+  .jn-quote {
+    margin: 0; padding: 1.5rem 1.25rem; border-left: 4px solid var(--jn-accent);
+    background: #fff; border-radius: 0 12px 12px 0;
+  }
+  .jn-quote p {
+    font-family: 'Poppins', sans-serif; font-size: clamp(1.1rem, 4.5vw, 1.3rem);
+    font-weight: 400; line-height: 1.45; color: var(--jn-navy); margin-bottom: 0.75rem;
+  }
+  .jn-quote cite { font-style: normal; font-size: 0.9rem; color: var(--jn-muted); }
+  .jn-quote cite strong { color: var(--jn-navy); font-weight: 600; }
+
+  /* ── FINAL CTA ── */
+  .jn-final { background: var(--jn-navy); color: #fff; padding: 2.5rem 0; text-align: center; }
+  .jn-final h2 { color: #fff; font-size: clamp(1.3rem, 5vw, 1.55rem); font-weight: 600; margin-bottom: 0.5rem; }
+  .jn-final p { color: rgba(255,255,255,0.78); margin-bottom: 1.25rem; }
+
+  /* ── LARGER SCREENS ── */
+  @media (min-width: 720px) {
+    .jn-hero { padding: 4.5rem 0 4rem; }
+    .jn-section { padding: 3.5rem 0; }
+    .jn-card { padding: 2rem; }
+    .jn-btn { width: auto; display: inline-flex; padding: 0.9rem 2rem; }
+    .jn-center { text-align: center; }
+    .jn-payment-note { text-align: left; }
+    .jn-form { flex-direction: row; flex-wrap: wrap; align-items: flex-end; }
+    .jn-form .jn-field { flex: 1 1 200px; }
+    .jn-form .jn-btn { flex: 0 0 auto; }
+    .jn-form .jn-form-msg { flex-basis: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .jn-btn { transition: none; }
+  }
+</style>
+
+<div class="jn-page">
+
+  <!-- HERO -->
+  <section class="jn-hero">
+    <div class="jn-wrap">
+      <span class="jn-eyebrow">The Research Circle · 2027 intake</span>
+      <h1>Join The Research Circle</h1>
+      <p class="jn-lede">You don't have to see three steps ahead on your own.</p>
+      <p class="jn-hero-body">Expert support for your research decisions, a community to think alongside, and every QRI masterclass, all in one 12-month membership.</p>
+
+      <div class="jn-offer">
+        Join by <strong>Friday 18 December</strong> and you'll get a <strong>bonus 1:1 session</strong> (to use from January), plus immediate Member Hub access.
+      </div>
+
+      <a class="jn-btn jn-btn-primary" href="https://www.paypal.com/ncp/payment/QXTAY3LVS6PDY" target="_blank" rel="noopener">Secure my place with a $100 deposit</a>
+      <p class="jn-payment-note">Then pay in full, or 4 quarterly payments of $800 (total $3,300 AUD inc GST). Intake starts Monday 1 February 2027.</p>
+    </div>
+  </section>
+
+  <!-- NOT SURE / NOT READY -->
+  <section class="jn-section jn-section-alt">
+    <div class="jn-wrap">
+      <div class="jn-card">
+        <h2>Not sure it's right for you?</h2>
+        <p class="jn-section-intro">Book a 20 minute call and we'll talk it through.</p>
+        <a class="jn-btn jn-btn-secondary" href="https://calendly.com/claire-clairemoran/researchcheckin" target="_blank" rel="noopener">Book a 20 minute call</a>
+        <p class="jn-fine">No suitable times? Email <a href="mailto:claire@thequalitativeresearchinstitute.com">claire@thequalitativeresearchinstitute.com</a> and I'll find one that works.</p>
+      </div>
+
+      <div class="jn-card">
+        <h2>Not ready yet?</h2>
+        <p class="jn-section-intro">Leave your details and I'll keep you posted.</p>
+        <form class="jn-form" id="jnForm" novalidate onsubmit="jnHandleSubmit(event)">
+          <div class="jn-field">
+            <label for="jnName">Name</label>
+            <input class="jn-input" type="text" id="jnName" name="name" autocomplete="name" required>
+          </div>
+          <div class="jn-field">
+            <label for="jnEmail">Email</label>
+            <input class="jn-input" type="email" id="jnEmail" name="email" autocomplete="email" inputmode="email" required>
+          </div>
+          <button type="submit" class="jn-btn jn-btn-primary" id="jnSubmit">Keep me posted</button>
+          <div class="jn-form-msg" id="jnMsg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT'S INCLUDED -->
+  <section class="jn-section">
+    <div class="jn-wrap">
+      <h2>What's included</h2>
+      <ul class="jn-list" style="margin-top:1rem;">
+        <li><span>5 × 1:1 coaching sessions with Claire</span></li>
+        <li><span>All QRI masterclasses: Thematic Analysis, Research Design, AI for Qualitative Research</span></li>
+        <li><span><span class="jn-new">New for 2027</span>One-day trainings in Codebook Analysis, and Interviews &amp; Focus Groups</span></li>
+        <li><span>Essentials of Qualitative Research</span></li>
+        <li><span>Monthly live Q&amp;As and Mindset &amp; Momentum Mapping sessions</span></li>
+        <li><span>Members-only library of how-to guides and quick reference sheets</span></li>
+        <li><span>A community of researchers at every career stage</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="jn-section jn-section-alt">
+    <div class="jn-wrap">
+      <blockquote class="jn-quote">
+        <p>"I got really high quality solutions, but with much less stress."</p>
+        <cite><strong>Dr Robert Urquhart</strong>, Research Circle member</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="jn-final">
+    <div class="jn-wrap">
+      <h2>Ready to start 2027 with support?</h2>
+      <p>Join by Friday 18 December for a bonus 1:1 session and immediate Member Hub access.</p>
+      <a class="jn-btn jn-btn-primary" href="https://www.paypal.com/ncp/payment/QXTAY3LVS6PDY" target="_blank" rel="noopener">Secure my place with a $100 deposit</a>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // Submits the visible "Keep me posted" form through the hidden Elementor
+  // form (HTML ID "JoinNotReady") so Elementor's Mailchimp action can add
+  // the contact with the "Webinar Dec 26 – not ready" tag.
+  function jnHandleSubmit(e) {
+    e.preventDefault();
+    var form = document.getElementById('jnForm');
+    var btn  = document.getElementById('jnSubmit');
+    var msg  = document.getElementById('jnMsg');
+    msg.className = 'jn-form-msg';
+    msg.textContent = '';
+
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+
+    var ef = document.getElementById('JoinNotReady');
+    if (!ef) {
+      msg.className = 'jn-form-msg is-error';
+      msg.textContent = 'Sorry, something went wrong. Please email claire@thequalitativeresearchinstitute.com instead.';
+      return;
+    }
+
+    var nameEl  = ef.querySelector('#form-field-name');
+    var emailEl = ef.querySelector('#form-field-email');
+    if (nameEl)  nameEl.value  = document.getElementById('jnName').value.trim();
+    if (emailEl) emailEl.value = document.getElementById('jnEmail').value.trim();
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+
+    function done(ok) {
+      observer.disconnect(); clearTimeout(timer);
+      btn.disabled = false;
+      btn.textContent = 'Keep me posted';
+      if (ok) {
+        form.reset();
+        msg.className = 'jn-form-msg is-success';
+        msg.textContent = "Thanks — you're on the list. I'll be in touch.";
+      } else {
+        msg.className = 'jn-form-msg is-error';
+        msg.textContent = 'Something went wrong — please check your details and try again.';
+      }
+    }
+
+    var widget = ef.closest('[data-id]') || ef.parentElement;
+    var observer = new MutationObserver(function (mutations) {
+      for (var i = 0; i < mutations.length; i++) {
+        var nodes = mutations[i].addedNodes;
+        for (var j = 0; j < nodes.length; j++) {
+          var n = nodes[j];
+          if (!n.classList) continue;
+          if (n.classList.contains('elementor-message-danger') || n.classList.contains('elementor-error')) { done(false); return; }
+          if (n.classList.contains('elementor-message-success') || n.classList.contains('elementor-message')) { done(true); return; }
+        }
+      }
+    });
+    observer.observe(widget, { childList: true, subtree: true });
+    var timer = setTimeout(function () { done(false); }, 15000);
+
+    // tqriSubmitWithRecaptcha is defined globally by header.html; fall back
+    // to a plain submit if it isn't available on this page.
+    if (typeof window.tqriSubmitWithRecaptcha === 'function') {
+      window.tqriSubmitWithRecaptcha(ef, 'Form');
+    } else {
+      jQuery(ef).trigger('submit');
+    }
+  }
+</script>
